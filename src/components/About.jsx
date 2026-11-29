@@ -4,48 +4,27 @@ import './About.css';
 
 const icons = [FiCode, FiCpu, FiLayout, FiTrendingUp];
 
-const About = () => {
+export default function About() {
   return (
-    <section id="about" className="about-section">
-      <div className="section-container">
-        <div className="section-shell about-shell">
-          <div className="about-inner">
-            <div className="section-header">
-              <h2 className="section-title">{config.about.title}</h2>
-            </div>
-
-            <div className="about-grid">
-              <div className="glass-card about-story">
-                {config.about.description.split('\n\n').map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-
-                <div className="about-focus-pills">
-                  {config.about.focusAreas.map((item) => (
-                    <span key={item} className="pill-tag">{item}</span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="about-highlights-grid">
-                {config.about.highlights.map((highlight, index) => {
-                  const Icon = icons[index] || FiCode;
-                  return (
-                    <div key={highlight} className="glass-card highlight-card">
-                      <div className="highlight-icon">
-                        <Icon />
-                      </div>
-                      <span>{highlight}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+    <section id="about" className="about-section" aria-labelledby="about-title">
+      <div className="section-container about-grid">
+        <div className="about-story">
+          <h2 className="section-title" id="about-title">From API to <em>interface.</em></h2>
+          {config.about.description.split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
+
+        <ul className="about-highlights" aria-label="Engineering focus">
+          {config.about.highlights.map((highlight, index) => {
+            const Icon = icons[index] || FiCode;
+            return (
+              <li key={highlight}>
+                <span className="about-icon"><Icon aria-hidden="true" /></span>
+                <span>{highlight}</span>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
-};
-
-export default About;
+}

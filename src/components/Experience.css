@@ -1,134 +1,68 @@
 .experience-section {
-  padding: 0 0 1rem;
+  padding-bottom: clamp(3.2rem, 8vw, 6.4rem);
 }
 
-.experience-shell {
-  padding: 2rem;
-}
-
-.experience-inner {
-  position: relative;
-  z-index: 1;
-}
-
-.timeline {
-  max-width: 980px;
-  margin: 0 auto;
-}
-
-.timeline-item {
+.experience-layout {
   display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: 1rem;
-  margin-bottom: 1.1rem;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: clamp(1.6rem, 5vw, 4.5rem);
 }
 
-.timeline-marker {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.experience-list {
+  border-top: 1px solid var(--line);
 }
 
-.marker-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: var(--gradient-red);
-  box-shadow: 0 0 0 4px rgba(125, 211, 252, 0.14);
-}
-
-.marker-line {
-  width: 2px;
-  flex: 1;
-  min-height: 70px;
-  margin-top: 0.55rem;
-  background: linear-gradient(to bottom, rgba(125, 211, 252, 0.55), rgba(255, 255, 255, 0.08));
-}
-
-.timeline-content {
-  padding: 1.35rem;
-}
-
-.exp-header {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.9rem;
-}
-
-.exp-position {
-  font-size: 1.25rem;
-  margin-bottom: 0.2rem;
-}
-
-.exp-company {
-  color: #c8efff;
-  font-weight: 600;
-}
-
-.exp-meta {
+.experience-item {
   display: grid;
-  gap: 0.45rem;
+  grid-template-columns: minmax(0, 0.79fr) minmax(0, 1.21fr);
+  gap: 0.85rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.exp-period {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--text-muted);
-  font-size: 0.9rem;
+.experience-role p,
+.experience-role span {
+  color: #4d6640;
+  font-size: 0.84rem;
+  font-weight: 650;
 }
 
-.exp-description {
-  color: var(--text-secondary);
-  margin-bottom: 0.95rem;
+.experience-role h3 {
+  margin-top: 0.22rem;
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  line-height: 1.23;
+  letter-spacing: -0.035em;
 }
 
-.exp-achievements {
-  display: grid;
-  gap: 0.55rem;
-  margin-bottom: 1rem;
+.experience-role span {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-weight: 520;
 }
 
-.exp-achievements li {
-  color: var(--text-secondary);
-  position: relative;
-  padding-left: 1rem;
+.experience-details {
+  color: var(--muted);
 }
 
-.exp-achievements li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.72rem;
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: #7dd3fc;
+.experience-details ul {
+  margin-top: 0.5rem;
+  padding-left: 1.15rem;
+  list-style: disc;
 }
 
-.exp-technologies {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
+.experience-details li + li {
+  margin-top: 0.25rem;
 }
 
-.exp-tech {
-  padding: 0.45rem 0.78rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--text-secondary);
-  font-size: 0.82rem;
-}
-
-@media (max-width: 768px) {
-  .experience-shell {
-    padding: 1.2rem;
+@media (max-width: 860px) {
+  .experience-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .timeline-item {
-    grid-template-columns: 18px 1fr;
+@media (max-width: 520px) {
+  .experience-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
   }
 }

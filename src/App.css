@@ -1,22 +1,13 @@
-body {
-  background:
-    radial-gradient(ellipse at 14% 0, rgba(68, 127, 206, 0.26), transparent 52%),
-    radial-gradient(ellipse at 94% 13%, rgba(116, 74, 185, 0.19), transparent 45%),
-    var(--backgroundColor);
-  background-repeat: no-repeat;
-  background-size: 100% 68rem;
-}
-
 .skip-link {
   position: fixed;
-  z-index: 40;
+  z-index: 50;
   top: 0.75rem;
   left: 0.75rem;
   transform: translateY(-180%);
   padding: 0.65rem 1rem;
-  border-radius: 0.6rem;
-  background: #d7f2ff;
-  color: #07162b;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
 }
 
 .skip-link:focus {
@@ -26,6 +17,8 @@ body {
 .page-stack {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.25rem, 3vw, 2rem);
-  padding-bottom: 2rem;
+}
+
+.page-stack > section {
+  min-width: 0;
 }

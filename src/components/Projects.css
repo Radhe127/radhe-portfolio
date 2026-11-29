@@ -1,159 +1,339 @@
 .projects-section {
-  padding: 0 0 1rem;
+  padding-block: clamp(3.25rem, 8vw, 7rem);
 }
 
-.projects-shell {
-  padding: clamp(1.15rem, 4vw, 2rem);
-}
-
-.projects-inner {
-  position: relative;
+.projects-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: clamp(1.45rem, 4vw, 2.7rem);
 }
 
 .filter-buttons,
 .project-tech,
 .project-links {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 0.55rem;
-}
-
-.filter-buttons {
-  margin-bottom: 1.25rem;
-}
-
-.filter-btn,
-.project-links a,
-.project-links button {
-  min-height: 44px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  color: var(--text-primary);
-  font: inherit;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: var(--transition-fast);
+  gap: 0.45rem;
 }
 
 .filter-btn {
+  min-height: 44px;
+  padding: 0.43rem 0.86rem;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 0.55rem 1rem;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color var(--ease), background-color var(--ease), border-color var(--ease);
 }
 
-.filter-btn:hover,
-.filter-btn.active,
-.project-links a:hover,
-.project-links button:hover {
-  background: rgba(125, 211, 252, 0.12);
-  border-color: rgba(125, 211, 252, 0.5);
+.filter-btn:hover {
+  background: var(--lime-light);
+  color: var(--ink);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
 }
 
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-bottom: 1.2rem;
+  gap: clamp(1rem, 3.25vw, 1.65rem);
 }
 
 .project-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.45rem;
+  background: var(--white);
 }
 
 .project-card-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   grid-column: 1 / -1;
-  background:
-    radial-gradient(ellipse at top right, rgba(125, 211, 252, 0.22), transparent 62%),
-    linear-gradient(135deg, #142744, #161831);
-  border-color: rgba(125, 211, 252, 0.3);
 }
 
-.project-image-wrap {
-  aspect-ratio: 2.5 / 1;
+.project-card-compact {
+  grid-column: 1 / -1;
+}
+
+.project-visual {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 13.5rem;
+  padding: clamp(0.75rem, 2.3vw, 1.45rem);
   overflow: hidden;
-  background: rgba(125, 211, 252, 0.08);
+  background: #eaefdf;
 }
 
-.project-image {
-  display: block;
+.project-workflow {
+  background:
+    repeating-linear-gradient(90deg, #737d5913 0 1px, transparent 1px 23px),
+    repeating-linear-gradient(0deg, #737d5913 0 1px, transparent 1px 23px),
+    #edf5de;
+}
+
+.workflow-research-assistant {
+  background:
+    radial-gradient(ellipse at 10% 0%, #a2cc657e, transparent 64%),
+    repeating-linear-gradient(90deg, #ddebc218 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(0deg, #ddebc218 0 1px, transparent 1px 30px),
+    #263520;
+}
+
+.workflow-ai-interview {
+  background-color: #e8eedf;
+}
+
+.workflow-land-registry {
+  background-color: #f3eddf;
+}
+
+.workflow-window {
+  width: min(100%, 37rem);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #bfcab0;
+  border-radius: 0.9rem;
+  background: #fbfcf6;
+  box-shadow: 0 12px 26px #19231521;
+}
+
+.workflow-research-assistant .workflow-window {
+  border-color: #5d7153;
+  background: #182315;
+  color: #f5f9ef;
+}
+
+.workflow-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  padding: 0.6rem 0.78rem;
+  border-bottom: 1px solid #d4dcc8;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.workflow-research-assistant .workflow-header {
+  border-color: #445641;
+}
+
+.workflow-header code {
+  color: #d2f3a4;
+  font-size: 0.74rem;
+  font-weight: 450;
+  overflow-wrap: anywhere;
+}
+
+.workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.38rem;
+  padding: 0.68rem;
+}
+
+.workflow-step {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.53rem;
+  border: 1px solid #dce4d2;
+  border-radius: 0.55rem;
+  background: #f0f5e8;
+  line-height: 1.29;
+  overflow-wrap: anywhere;
+}
+
+.workflow-research-assistant .workflow-step {
+  border-color: #4e6348;
+  background: #233321;
+}
+
+.workflow-step svg {
+  margin-bottom: 0.16rem;
+  color: #4d683a;
+}
+
+.workflow-research-assistant .workflow-step svg {
+  color: var(--lime);
+}
+
+.workflow-step strong {
+  font-size: 0.85rem;
+}
+
+.workflow-step span {
+  color: #4c5945;
+  font-size: 0.75rem;
+}
+
+.workflow-research-assistant .workflow-step span {
+  color: #cadac0;
+}
+
+.project-metric {
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: clamp(0.65rem, 2vw, 1.4rem);
+  background: #edf6dc;
+}
+
+.metric-ring {
+  display: grid;
+  place-items: center;
+  width: clamp(4.35rem, 11vw, 7.4rem);
+  aspect-ratio: 1;
+  padding: 0.47rem;
+  border-radius: 50%;
+  background: conic-gradient(#679a3e 79%, #dae5ca 0);
+}
+
+.metric-ring span {
+  display: grid;
+  place-items: center;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+  border-radius: 50%;
+  background: #f8faef;
+  font-size: clamp(1.1rem, 3vw, 1.95rem);
+  font-weight: 660;
+  letter-spacing: -0.06em;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .project-card:hover .project-image {
-    transform: scale(1.035);
-  }
+.metric-copy {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.metric-copy strong {
+  font-size: clamp(1rem, 2.25vw, 1.4rem);
+}
+
+.metric-copy span {
+  color: #4c6040;
+  font-size: 0.85rem;
+}
+
+.project-screenshot {
+  padding: 0.7rem;
+  background: #e2e9d9;
+}
+
+.project-screenshot img {
+  width: 100%;
+  height: 12.1rem;
+  object-fit: cover;
+  object-position: center 26%;
+  border-radius: 0.85rem;
 }
 
 .project-content {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  padding: clamp(1.15rem, 3vw, 1.65rem);
+  flex: 1;
+  min-width: 0;
+  padding: clamp(1.08rem, 3vw, 1.8rem);
 }
 
 .project-category {
-  color: #bfe9ff;
-  font-size: 0.875rem;
-  font-weight: 700;
-  margin-bottom: 0.45rem;
+  color: #48633b;
+  font-size: 0.85rem;
+  font-weight: 680;
 }
 
-.project-title {
-  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
-  line-height: 1.2;
-  margin-bottom: 0.65rem;
+.project-content h3 {
+  margin-top: 0.25rem;
+  font-size: clamp(1.35rem, 2.6vw, 1.96rem);
+  font-weight: 620;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
 }
 
-.project-card-lead .project-title {
-  font-size: clamp(1.6rem, 4vw, 2.35rem);
+.project-card-lead h3 {
+  font-size: clamp(1.65rem, 3.7vw, 2.85rem);
 }
 
 .project-description,
 .project-implementation {
-  color: var(--text-secondary);
-  margin-bottom: 0.7rem;
-  max-width: 68ch;
+  margin-top: 0.63rem;
 }
 
 .project-implementation {
-  color: var(--text-muted);
+  color: var(--muted);
 }
 
 .project-tech {
   margin-top: auto;
-  margin-bottom: 1rem;
+  padding-top: 0.95rem;
 }
 
-.tech-tag {
-  padding: 0.34rem 0.66rem;
+.project-tech li {
+  padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.875rem;
+  background: #eef2e8;
+  color: #415638;
+  font-size: 0.82rem;
 }
 
-.project-links a,
-.project-links button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  border-radius: 10px;
-  padding: 0.5rem 0.75rem;
+.project-links {
+  margin-top: 1rem;
+}
+
+.project-links .btn {
+  font-size: 0.85rem;
+}
+
+.project-ask {
+  background: var(--lime-light);
+  color: #2e4420;
+}
+
+.project-ask:hover {
+  background: #dcf4b9;
 }
 
 .projects-footer {
   display: flex;
   justify-content: center;
+  margin-top: clamp(1.5rem, 4vw, 2.35rem);
 }
 
-@media (max-width: 740px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 1020px) {
+  .projects-header {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 710px) {
+  .projects-grid,
+  .project-card-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 390px) {
+  .workflow-step {
+    padding: 0.42rem;
+  }
+
+  .workflow-step span {
+    display: none;
   }
 }

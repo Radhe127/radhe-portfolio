@@ -7,6 +7,7 @@ import './PortfolioChat.css';
 const endpoint = import.meta.env.VITE_PORTFOLIO_CHAT_URL?.trim();
 const suggestions = [...profilePrompts, config.projects[0].question];
 const maxQuestionLength = 500;
+const launchLabel = endpoint ? 'Ask AI' : 'Ask about me';
 
 export default function PortfolioChat({ openRequest, onOpen, onClose }) {
   const dialogRef = useRef(null);
@@ -94,8 +95,8 @@ export default function PortfolioChat({ openRequest, onOpen, onClose }) {
 
   return (
     <>
-      <button type="button" className="portfolio-chat-launch btn btn-primary" onClick={() => onOpen()} aria-haspopup="dialog">
-        <FiMessageCircle aria-hidden="true" /> {endpoint ? 'Ask AI' : 'Ask about me'}
+      <button type="button" className="portfolio-chat-launch btn btn-primary" onClick={() => onOpen()} aria-haspopup="dialog" aria-label={launchLabel}>
+        <FiMessageCircle aria-hidden="true" /> <span className="chat-launch-label">{launchLabel}</span>
       </button>
 
       <dialog ref={dialogRef} className="portfolio-chat" aria-labelledby="portfolio-chat-title" onClose={onClose}>

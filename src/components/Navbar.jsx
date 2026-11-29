@@ -4,10 +4,8 @@ import { config } from '../config';
 import './Navbar.css';
 
 const navLinks = [
-  { name: 'Home', href: '#home' },
   { name: 'Projects', href: '#projects' },
   { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
   { name: 'Experience', href: '#experience' },
   { name: 'Contact', href: '#contact' }
 ];
@@ -18,19 +16,18 @@ export default function Navbar() {
 
   return (
     <nav className="navbar" aria-label="Main navigation">
-      <div className="navbar-container glass-card">
-        <a href="#home" className="navbar-logo" onClick={closeMenu}>
-          <span className="logo-mark" aria-hidden="true">RV</span>
-          <span className="logo-text">{config.developer.name}</span>
+      <div className="navbar-container section-container">
+        <a href="#home" className="navbar-logo display-accent" onClick={closeMenu}>
+          Radheshyam<span>.</span>
         </a>
 
         <ul className="navbar-links">
-          {navLinks.map((link) => (
-            <li key={link.name}><a href={link.href}>{link.name}</a></li>
+          {navLinks.map(({ name, href }) => (
+            <li key={href}><a href={href}>{name}</a></li>
           ))}
         </ul>
 
-        <a href={`mailto:${config.contact.email}`} className="navbar-cta">Let&apos;s Talk</a>
+        <a href={`mailto:${config.contact.email}`} className="btn btn-outline navbar-cta">Get in touch</a>
 
         <button
           type="button"
@@ -44,13 +41,11 @@ export default function Navbar() {
         </button>
       </div>
 
-      <div id="mobile-nav" className="mobile-menu glass-card" hidden={!isMobileMenuOpen}>
-        <ul className="mobile-nav-links">
-          {navLinks.map((link) => (
-            <li key={link.name}><a href={link.href} onClick={closeMenu}>{link.name}</a></li>
-          ))}
-        </ul>
-      </div>
+      <ul id="mobile-nav" className="mobile-menu" hidden={!isMobileMenuOpen}>
+        {navLinks.map(({ name, href }) => (
+          <li key={href}><a href={href} onClick={closeMenu}>{name}</a></li>
+        ))}
+      </ul>
     </nav>
   );
 }

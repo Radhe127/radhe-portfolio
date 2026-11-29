@@ -1,6 +1,5 @@
 const githubBase = 'https://github.com/Radhe127';
 const contactEmail = 'radheverma569@outlook.com';
-const ogImage = (repo) => `https://opengraph.githubassets.com/1/Radhe127/${repo}`;
 
 export const config = {
   developer: {
@@ -87,6 +86,7 @@ I’m most interested in the decisions that make these apps work end to end: how
       technologies: ['Java', 'Spring Boot', 'Spring AI', 'NVIDIA NIM', 'PostgreSQL', 'AWS EC2'],
       github: `${githubBase}/Agentic-RAG-Research-Assistant`,
       demo: 'https://chat-bot-tawny-rho.vercel.app',
+      demoLabel: 'Open app',
       leading: true,
       question: 'How is the Research Assistant built?'
     },
@@ -98,8 +98,6 @@ I’m most interested in the decisions that make these apps work end to end: how
       implementation: 'Express extracts resume text and stores sessions in MongoDB. NVIDIA models generate questions, score answers, and produce feedback.',
       technologies: ['React', 'Express', 'MongoDB', 'JWT', 'NVIDIA Build API'],
       github: `${githubBase}/AI-Based-Intelligent-Interview-Evaluation`,
-      demo: 'https://ai-based-intelligent-interview-eval.vercel.app',
-      image: ogImage('AI-Based-Intelligent-Interview-Evaluation'),
       question: 'How does the interview platform evaluate answers?'
     },
     {
@@ -110,7 +108,6 @@ I’m most interested in the decisions that make these apps work end to end: how
       implementation: 'Spring Boot REST APIs use PostgreSQL and JPA for the ownership model. Spring Security and JWT enforce role-based access.',
       technologies: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'JPA'],
       github: `${githubBase}/Land-Registry`,
-      image: ogImage('Land-Registry'),
       question: 'How does Land Registry handle ownership transfers?'
     },
     {
@@ -121,7 +118,6 @@ I’m most interested in the decisions that make these apps work end to end: how
       implementation: 'A TF-IDF and logistic regression pipeline reached 79% accuracy on a held-out set of 147 records.',
       technologies: ['Python', 'Scikit-learn', 'TF-IDF', 'Logistic Regression'],
       github: `${githubBase}/Sentiment-Analysis-on-Social-Media-Text-NLP-`,
-      image: ogImage('Sentiment-Analysis-on-Social-Media-Text-NLP-'),
       question: 'How was the sentiment model evaluated?'
     },
     {
@@ -133,7 +129,8 @@ I’m most interested in the decisions that make these apps work end to end: how
       technologies: ['React', 'Spring Boot', 'Java'],
       github: `${githubBase}/Sorting-Visualizer`,
       demo: 'https://sorting-visualizer-vert-five.vercel.app/',
-      image: ogImage('Sorting-Visualizer')
+      image: '/projects/sorting-visualizer.webp',
+      imageAlt: 'Sorting Visualizer with an array of blue bars and six algorithm controls'
     },
     {
       id: 'job-app',
@@ -143,7 +140,8 @@ I’m most interested in the decisions that make these apps work end to end: how
       technologies: ['Java', 'Spring Boot', 'REST APIs'],
       github: `${githubBase}/Job-App`,
       demo: 'https://radhe127.github.io/Job-App/',
-      image: ogImage('Job-App')
+      demoLabel: 'Project guide',
+      compact: true
     }
   ],
 
