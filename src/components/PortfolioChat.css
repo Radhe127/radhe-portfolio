@@ -56,7 +56,6 @@ body:has(.portfolio-chat[open]) {
 }
 
 .portfolio-chat-header p,
-.portfolio-chat-form p,
 .chat-status {
   color: var(--text-muted);
   font-size: 0.875rem;
@@ -94,8 +93,7 @@ body:has(.portfolio-chat[open]) {
   margin-bottom: 0.7rem;
 }
 
-.chat-suggestions button,
-.chat-suggestions > a {
+.chat-suggestions button {
   min-height: 44px;
   padding: 0.55rem 0.75rem;
   border-radius: 10px;
@@ -108,8 +106,7 @@ body:has(.portfolio-chat[open]) {
 }
 
 .chat-close:hover,
-.chat-suggestions button:hover,
-.chat-suggestions > a:hover {
+.chat-suggestions button:hover {
   border-color: var(--accentColor);
 }
 
@@ -142,20 +139,14 @@ body:has(.portfolio-chat[open]) {
   font-size: 0.875rem;
 }
 
-.chat-related a,
-.chat-project-link {
+.chat-related a {
   color: #bfe9ff;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
 
-.chat-status,
-.chat-error {
-  margin-top: 0.75rem;
-}
-
-.chat-error {
-  color: #ffcfca;
+.chat-status {
+  margin: 0.45rem 0;
 }
 
 .portfolio-chat-form {

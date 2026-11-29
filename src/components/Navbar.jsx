@@ -1,8 +1,7 @@
-import { useState, useEffect } from 'react';
-import { FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi';
+import { useState } from 'react';
+import { FiMenu, FiX } from 'react-icons/fi';
 import { config } from '../config';
 import './Navbar.css';
-import { scrollToHash } from '../utils/lenis';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
@@ -13,72 +12,45 @@ const navLinks = [
   { name: 'Contact', href: '#contact' }
 ];
 
-const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
+export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleNavClick = (event, href) => {
-    event.preventDefault();
-    setIsMobileMenuOpen(false);
-    scrollToHash(href);
-  };
+  const closeMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
+    <nav className="navbar" aria-label="Main navigation">
       <div className="navbar-container glass-card">
-        <a href="#home" className="navbar-logo" onClick={(event) => handleNavClick(event, '#home')}>
-          <span className="logo-mark">RV</span>
-          <div>
-            <span className="logo-text">{config.developer.name}</span>
-            <span className="logo-subtext">Portfolio</span>
-          </div>
+        <a href="#home" className="navbar-logo" onClick={closeMenu}>
+          <span className="logo-mark" aria-hidden="true">RV</span>
+          <span className="logo-text">{config.developer.name}</span>
         </a>
 
         <ul className="navbar-links">
           {navLinks.map((link) => (
-            <li key={link.name}>
-              <a href={link.href} onClick={(event) => handleNavClick(event, link.href)}>
-                {link.name}
-              </a>
-            </li>
+            <li key={link.name}><a href={link.href}>{link.name}</a></li>
           ))}
         </ul>
 
-        <a href={`mailto:${config.contact.email}`} className="navbar-cta">
-          Let&apos;s Talk <FiArrowUpRight />
-        </a>
+        <a href={`mailto:${config.contact.email}`} className="navbar-cta">Let&apos;s Talk</a>
 
         <button
+          type="button"
           className="mobile-menu-btn"
           onClick={() => setIsMobileMenuOpen((value) => !value)}
-          aria-label="Toggle menu"
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-controls="mobile-nav"
+          aria-expanded={isMobileMenuOpen}
         >
-          {isMobileMenuOpen ? <FiX /> : <FiMenu />}
+          {isMobileMenuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
         </button>
       </div>
 
-      <div className={`mobile-menu glass-card ${isMobileMenuOpen ? 'open' : ''}`}>
+      <div id="mobile-nav" className="mobile-menu glass-card" hidden={!isMobileMenuOpen}>
         <ul className="mobile-nav-links">
           {navLinks.map((link) => (
-            <li key={link.name}>
-              <a href={link.href} onClick={(event) => handleNavClick(event, link.href)}>
-                {link.name}
-              </a>
-            </li>
+            <li key={link.name}><a href={link.href} onClick={closeMenu}>{link.name}</a></li>
           ))}
         </ul>
-        <a href={`mailto:${config.contact.email}`} className="btn btn-primary mobile-mail-btn">
-          Start a conversation
-        </a>
       </div>
     </nav>
   );
-};
-
-export default Navbar;
+}

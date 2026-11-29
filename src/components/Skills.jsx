@@ -1,24 +1,7 @@
-import { useEffect, useRef } from 'react';
 import { config } from '../config';
 import './Skills.css';
 
 const Skills = () => {
-  const skillsRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('animate');
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    if (skillsRef.current) observer.observe(skillsRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   const skillCategories = [
     { title: 'Languages', skills: config.skills.languages },
     { title: 'Frameworks', skills: config.skills.frameworks },
@@ -28,15 +11,15 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="skills-section" ref={skillsRef}>
+    <section id="skills" className="skills-section">
       <div className="section-container">
         <div className="section-shell skills-shell">
           <div className="skills-inner">
-            <div className="section-header reveal-target">
+            <div className="section-header">
               <h2 className="section-title">Skills & Technologies</h2>
             </div>
 
-            <div className="skills-grid reveal-target">
+            <div className="skills-grid">
               {skillCategories.map((category) => (
                 <div key={category.title} className="glass-card skill-category">
                   <h3 className="category-title">{category.title}</h3>
@@ -51,7 +34,7 @@ const Skills = () => {
               ))}
             </div>
 
-            <div className="glass-card learning-panel reveal-target">
+            <div className="glass-card learning-panel">
               <div>
                 <h3 className="learning-title">What I’m learning</h3>
               </div>

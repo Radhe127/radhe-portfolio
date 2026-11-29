@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { FiCode, FiCpu, FiLayout, FiTrendingUp } from 'react-icons/fi';
 import { config } from '../config';
 import './About.css';
@@ -6,32 +5,16 @@ import './About.css';
 const icons = [FiCode, FiCpu, FiLayout, FiTrendingUp];
 
 const About = () => {
-  const aboutRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('animate');
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    if (aboutRef.current) observer.observe(aboutRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="about" className="about-section" ref={aboutRef}>
+    <section id="about" className="about-section">
       <div className="section-container">
         <div className="section-shell about-shell">
           <div className="about-inner">
-            <div className="section-header reveal-target">
+            <div className="section-header">
               <h2 className="section-title">{config.about.title}</h2>
             </div>
 
-            <div className="about-grid reveal-target">
+            <div className="about-grid">
               <div className="glass-card about-story">
                 {config.about.description.split('\n\n').map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>

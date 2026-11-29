@@ -1,37 +1,20 @@
-import { useEffect, useRef } from 'react';
 import { FiMail, FiGithub, FiLinkedin, FiSend, FiMapPin } from 'react-icons/fi';
 import { config } from '../config';
 import './Contact.css';
 
 const Contact = () => {
-  const contactRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('animate');
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    if (contactRef.current) observer.observe(contactRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="contact" className="contact-section" ref={contactRef}>
+    <section id="contact" className="contact-section">
       <div className="section-container">
         <div className="section-shell contact-shell">
           <div className="contact-inner">
-            <div className="section-header reveal-target">
+            <div className="section-header">
               <span className="section-tag">Get In Touch</span>
               <h2 className="section-title">Let&apos;s Build Something Useful</h2>
               <p className="section-description">{config.contact.message}</p>
             </div>
 
-            <div className="contact-content reveal-target">
+            <div className="contact-content">
               <div className="contact-links">
                 <a href={`mailto:${config.contact.email}`} className="glass-card contact-link">
                   <div className="contact-icon"><FiMail /></div>

@@ -1,35 +1,18 @@
-import { useEffect, useRef } from 'react';
 import { FiCalendar } from 'react-icons/fi';
 import { config } from '../config';
 import './Experience.css';
 
 const Experience = () => {
-  const expRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('animate');
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    if (expRef.current) observer.observe(expRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="experience" className="experience-section" ref={expRef}>
+    <section id="experience" className="experience-section">
       <div className="section-container">
         <div className="section-shell experience-shell">
           <div className="experience-inner">
-            <div className="section-header reveal-target">
+            <div className="section-header">
               <h2 className="section-title">Experience &amp; education</h2>
             </div>
 
-            <div className="timeline reveal-target">
+            <div className="timeline">
               {config.experiences.map((exp, index) => (
                 <div key={`${exp.position}-${index}`} className="timeline-item">
                   <div className="timeline-marker">

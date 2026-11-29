@@ -1,7 +1,7 @@
 .navbar {
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 20;
   padding: 1rem 1.25rem 0;
 }
 
@@ -14,12 +14,7 @@
   justify-content: space-between;
   gap: 1rem;
   border-radius: 22px;
-  transition: var(--transition-smooth);
-}
-
-.navbar.scrolled .navbar-container {
-  background: rgba(15, 23, 42, 0.72);
-  box-shadow: var(--shadow-strong);
+  background: #111b30;
 }
 
 .navbar-logo {
@@ -40,19 +35,9 @@
   background: var(--gradient-red);
 }
 
-.logo-text,
-.logo-subtext {
-  display: block;
-}
-
 .logo-text {
   font-size: 1rem;
   font-weight: 700;
-}
-
-.logo-subtext {
-  color: var(--text-muted);
-  font-size: 0.78rem;
 }
 
 .navbar-links {
@@ -74,8 +59,10 @@
   position: absolute;
   left: 0;
   bottom: -0.38rem;
-  width: 0;
+  width: 100%;
   height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
   background: var(--gradient-red);
   transition: var(--transition-fast);
 }
@@ -85,7 +72,7 @@
 }
 
 .navbar-links a:hover::after {
-  width: 100%;
+  transform: scaleX(1);
 }
 
 .navbar-cta {
@@ -132,24 +119,14 @@
     justify-content: center;
   }
 
-  .mobile-menu {
-    display: grid;
-    gap: 1.25rem;
-    max-width: 1220px;
-    margin: 0.85rem auto 0;
-    padding: 0;
-    overflow: hidden;
-    max-height: 0;
-    opacity: 0;
-    transform: translateY(-8px);
-    transition: max-height 0.35s ease, opacity 0.25s ease, transform 0.25s ease, padding 0.25s ease;
-  }
-
-  .mobile-menu.open {
-    padding: 1rem;
-    max-height: 420px;
-    opacity: 1;
-    transform: translateY(0);
+  .mobile-menu:not([hidden]) {
+    display: block;
+    position: absolute;
+    inset: calc(100% + 0.5rem) 1.25rem auto;
+    padding: 0.65rem;
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+    background: #111b30;
   }
 
   .mobile-nav-links {
@@ -163,9 +140,5 @@
     border-radius: 14px;
     color: var(--text-secondary);
     background: rgba(255, 255, 255, 0.04);
-  }
-
-  .mobile-mail-btn {
-    width: 100%;
   }
 }

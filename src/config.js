@@ -1,4 +1,5 @@
 const githubBase = 'https://github.com/Radhe127';
+const contactEmail = 'radheverma569@outlook.com';
 const ogImage = (repo) => `https://opengraph.githubassets.com/1/Radhe127/${repo}`;
 
 export const config = {
@@ -16,7 +17,7 @@ export const config = {
   social: {
     github: 'Radhe127',
     githubUrl: githubBase,
-    email: 'radheverma569@outlook.com',
+    email: contactEmail,
     linkedin: 'radheshyam-verma',
     linkedinUrl: 'https://www.linkedin.com/in/radheshyam-verma',
     location: 'Kushinagar, India'
@@ -147,7 +148,8 @@ I’m most interested in the decisions that make these apps work end to end: how
   ],
 
   contact: {
-    email: 'radheverma569@outlook.com',
+    email: contactEmail,
+    resumeRequest: `mailto:${contactEmail}?subject=Resume%20request`,
     github: githubBase,
     linkedin: 'https://www.linkedin.com/in/radheshyam-verma',
     message:

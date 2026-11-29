@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { FiGithub, FiMessageCircle } from 'react-icons/fi';
 import { config } from '../config';
 import './Projects.css';
@@ -6,34 +6,21 @@ import './Projects.css';
 const categories = ['All', ...new Set(config.projects.map((project) => project.category))];
 
 export default function Projects({ onOpenChat }) {
-  const projectsRef = useRef(null);
   const [filter, setFilter] = useState('All');
   const projects = filter === 'All'
     ? config.projects
     : config.projects.filter((project) => project.category === filter);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) entry.target.classList.add('animate');
-      },
-      { threshold: 0.05 }
-    );
-
-    observer.observe(projectsRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="projects" className="projects-section" ref={projectsRef}>
+    <section id="projects" className="projects-section">
       <div className="section-container">
         <div className="section-shell projects-shell">
           <div className="projects-inner">
-            <div className="section-header reveal-target">
+            <div className="section-header">
               <h2 className="section-title">Selected projects</h2>
             </div>
 
-            <div className="filter-buttons reveal-target" role="group" aria-label="Filter projects">
+            <div className="filter-buttons" role="group" aria-label="Filter projects">
               {categories.map((category) => (
                 <button
                   type="button"
@@ -47,7 +34,7 @@ export default function Projects({ onOpenChat }) {
               ))}
             </div>
 
-            <div className="projects-grid reveal-target">
+            <div className="projects-grid">
               {projects.map((project) => (
                 <article key={project.id} className={`glass-card project-card${project.leading ? ' project-card-lead' : ''}`}>
                   {project.image && (
@@ -79,7 +66,7 @@ export default function Projects({ onOpenChat }) {
                       )}
                       {project.question && (
                         <button type="button" aria-haspopup="dialog" aria-label={`Ask about ${project.title}`} onClick={() => onOpenChat(project.question)}>
-                          <FiMessageCircle aria-hidden="true" /> Ask AI
+                          <FiMessageCircle aria-hidden="true" /> Ask about project
                         </button>
                       )}
                     </div>
@@ -88,7 +75,7 @@ export default function Projects({ onOpenChat }) {
               ))}
             </div>
 
-            <div className="projects-footer reveal-target">
+            <div className="projects-footer">
               <a href={config.contact.github} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
                 <FiGithub aria-hidden="true" /> More on GitHub
               </a>

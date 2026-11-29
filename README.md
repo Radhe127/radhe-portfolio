@@ -1,30 +1,23 @@
 # 🚀 Radheshyam Verma | Portfolio
 
-A modern, interactive portfolio website built with React, Three.js, and GSAP animations. Features a stunning 3D background, smooth scrolling, and responsive design.
+A responsive React portfolio with an interactive project showcase, a public profile guide, and a résumé request link.
 
 ![Portfolio Preview](https://img.shields.io/badge/Portfolio-Live-brightgreen)
 ![React](https://img.shields.io/badge/React-18.3.1-blue)
-![Three.js](https://img.shields.io/badge/Three.js-0.168.0-black)
 ![Vite](https://img.shields.io/badge/Vite-5.4.21-purple)
 
 ## ✨ Features
 
-- **3D Interactive Background** - Powered by Three.js and React Three Fiber
-- **Smooth Animations** - GSAP-powered animations for a polished experience
-- **Smooth Scrolling** - Implemented with Lenis for butter-smooth scrolling
-- **Responsive Design** - Fully responsive across all devices
-- **Modern UI/UX** - Clean and professional design
-- **Custom Cursor** - Interactive custom cursor effects
-- **Loading Screen** - Engaging loading animation
-- **Portfolio AI Assistant** - Guests can ask about projects and follow links to the relevant source code.
+- Native smooth scrolling and reduced-motion support
+- Responsive project cards with code and demo links
+- Portfolio chat with public profile and project answers
+- Résumé request link that opens an email draft
 
 ## 🛠️ Tech Stack
 
 | Category | Technologies |
 |----------|-------------|
 | **Frontend** | React, JavaScript, CSS |
-| **3D Graphics** | Three.js, React Three Fiber, React Three Drei |
-| **Animations** | GSAP, Lenis |
 | **Build Tool** | Vite |
 | **Icons** | React Icons |
 
@@ -32,7 +25,6 @@ A modern, interactive portfolio website built with React, Three.js, and GSAP ani
 
 ```
 radheshyam-portfolio/
-├── public/              # Static assets
 ├── src/
 │   ├── components/      # React components
 │   │   ├── About.jsx
@@ -57,7 +49,7 @@ radheshyam-portfolio/
 
 ### Prerequisites
 
-- Node.js (v16 or higher)
+- Node.js (v18 or higher)
 - npm or yarn
 
 ### Installation
@@ -114,11 +106,13 @@ set the variable in Vercel to the deployed EC2 HTTPS endpoint. Configure Vercel
 to run `npm run build` and serve `dist` so the URL is included in the deployment.
 The URL is public. Model credentials belong in the Spring Boot deployment.
 
-The widget sends the current question and optionally the previous question for
-follow-ups. If the API URL is empty, the widget links directly to the project
-repositories. Project content lives in `src/config.js`, and the companion backend
-uses `springweb/src/main/resources/portfolio-projects.json` for retrieval. Keep
-project IDs aligned when updating either repository.
+Live chat sends the current question and optionally the previous question for
+follow-ups. When no endpoint is configured or the request fails, the widget
+answers from public portfolio content and labels those messages **Portfolio guide**.
+Project and profile details live in `src/config.js`. The backend retrieves from
+`springweb/src/main/resources/portfolio-projects.json` and
+`springweb/src/main/resources/portfolio-profile.txt`. Keep those files aligned
+when updating public details.
 
 ## 🎨 Customization
 
@@ -132,7 +126,7 @@ All personal information is centralized in `src/config.js`. You can easily custo
 
 ## 📱 Sections
 
-1. **Hero** - Eye-catching introduction with 3D background
+1. **Hero** - Introduction, portfolio chat, and résumé requests
 2. **Projects** - Project implementation details, code, and demos
 3. **About** - Personal introduction and highlights
 4. **Skills** - Technical skills and technologies

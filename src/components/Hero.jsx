@@ -1,29 +1,16 @@
-import { useEffect, useRef } from 'react';
-import { FiGithub, FiLinkedin, FiMail, FiMapPin, FiMessageCircle } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiMail, FiMapPin, FiMessageCircle, FiFileText } from 'react-icons/fi';
 import { config } from '../config';
+import { profilePrompts } from '../portfolioGuide';
 import './Hero.css';
 
 export default function Hero({ onOpenChat }) {
-  const heroRef = useRef(null);
-  const prompts = config.projects.filter((project) => project.question).slice(0, 3);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) entry.target.classList.add('animate');
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(heroRef.current);
-    return () => observer.disconnect();
-  }, []);
+  const prompts = [profilePrompts[0], ...config.projects.slice(0, 2).map((project) => project.question)];
 
   return (
-    <section id="home" className="hero-section" ref={heroRef}>
+    <section id="home" className="hero-section">
       <div className="section-container hero-container">
         <div className="hero-grid">
-          <div className="hero-copy glass-card reveal-target">
+          <div className="hero-copy glass-card">
             <p className="hero-greeting">{config.developer.title}</p>
             <h1 className="hero-name">
               <span>{config.developer.fullName}</span>
@@ -37,7 +24,9 @@ export default function Hero({ onOpenChat }) {
 
             <div className="hero-cta">
               <a href="#projects" className="btn btn-primary">View projects</a>
-              <a href={`mailto:${config.contact.email}`} className="btn btn-outline">Contact me</a>
+              <a href={config.contact.resumeRequest} className="btn btn-outline">
+                <FiFileText aria-hidden="true" /> Request résumé
+              </a>
             </div>
 
             <div className="hero-social-row">
@@ -56,14 +45,14 @@ export default function Hero({ onOpenChat }) {
             </div>
           </div>
 
-          <aside className="glass-card hero-assistant reveal-target" aria-labelledby="hero-assistant-title">
+          <aside className="glass-card hero-assistant" aria-labelledby="hero-assistant-title">
             <span className="hero-assistant-icon"><FiMessageCircle aria-hidden="true" /></span>
-            <h2 id="hero-assistant-title">Ask about my work</h2>
-            <p>Explore how my projects work, from model inference to API design.</p>
+            <h2 id="hero-assistant-title">Ask about me or my work</h2>
+            <p>Learn about my background, experience, and how my projects work.</p>
             <div className="hero-prompts" role="group" aria-label="Suggested questions">
-              {prompts.map((project) => (
-                <button type="button" aria-haspopup="dialog" key={project.id} onClick={() => onOpenChat(project.question)}>
-                  {project.question}
+              {prompts.map((question) => (
+                <button type="button" aria-haspopup="dialog" key={question} onClick={() => onOpenChat(question)}>
+                  {question}
                 </button>
               ))}
             </div>
