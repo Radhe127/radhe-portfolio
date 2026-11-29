@@ -33,11 +33,7 @@ const Skills = () => {
         <div className="section-shell skills-shell">
           <div className="skills-inner">
             <div className="section-header reveal-target">
-              <span className="section-tag">Expertise</span>
               <h2 className="section-title">Skills & Technologies</h2>
-              <p className="section-description">
-                My stack is centered around backend reliability, modern React interfaces, and a growing interest in AI-enhanced product experiences.
-              </p>
             </div>
 
             <div className="skills-grid reveal-target">
@@ -57,8 +53,7 @@ const Skills = () => {
 
             <div className="glass-card learning-panel reveal-target">
               <div>
-                <span className="section-tag learning-tag">Currently Building On</span>
-                <h3 className="learning-title">Continuous learning is part of the workflow.</h3>
+                <h3 className="learning-title">What I’m learning</h3>
               </div>
               <div className="learning-list">
                 {config.skills.currentlyLearning.map((item) => (

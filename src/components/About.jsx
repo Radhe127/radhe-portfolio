@@ -28,11 +28,7 @@ const About = () => {
         <div className="section-shell about-shell">
           <div className="about-inner">
             <div className="section-header reveal-target">
-              <span className="section-tag">Introduction</span>
               <h2 className="section-title">{config.about.title}</h2>
-              <p className="section-description">
-                A quick look at how I think, what I build, and the kind of engineering problems I enjoy solving.
-              </p>
             </div>
 
             <div className="about-grid reveal-target">
@@ -61,15 +57,6 @@ const About = () => {
                   );
                 })}
               </div>
-            </div>
-
-            <div className="about-stats reveal-target">
-              {config.about.stats.map((stat) => (
-                <div key={stat.label} className="glass-card stat-card">
-                  <span className="stat-number">{stat.value}</span>
-                  <span className="stat-label">{stat.label}</span>
-                </div>
-              ))}
             </div>
           </div>
         </div>

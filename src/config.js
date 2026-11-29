@@ -5,12 +5,11 @@ export const config = {
   developer: {
     name: 'Radheshyam',
     fullName: 'Radheshyam Verma',
-    title: 'Full Stack Java Developer',
-    subtitle: 'Spring Boot • React • AI-powered product builder',
+    title: 'Full-stack Java & Applied AI Developer',
     description:
-      'I build performant full-stack products with Java, Spring Boot, React, and intelligent workflows that turn ideas into polished user experiences.',
+      'I build Spring Boot APIs, React applications, and LLM features that solve practical problems, from research chat to technical interview practice.',
     location: 'Kushinagar, India',
-    availability: 'Open to internships, freelance work, and collaborative product builds.',
+    availability: 'Open to software engineering internships and project collaborations.',
     education: 'B.Tech in Computer Science Engineering • United Institute of Technology, Prayagraj'
   },
 
@@ -23,163 +22,127 @@ export const config = {
     location: 'Kushinagar, India'
   },
 
-  hero: {
-    badge: 'Available for modern full-stack builds',
-    quickFacts: ['28+ public repositories', 'React + Spring Boot stack', 'AI, ML & product-focused projects'],
-    focusCards: [
-      'Backend-first systems with clean REST architecture',
-      'Responsive, polished frontends with React and Vite',
-      'AI-assisted experiences for interviews, research, and productivity'
-    ]
-  },
-
   about: {
     title: 'About Me',
-    description: `I am Radheshyam Verma, a Computer Science Engineering student who enjoys building clean, scalable products with Java, Spring Boot, React, and SQL.
+    description: `I’m a Computer Science Engineering student at United Institute of Technology, Prayagraj. I build applications that connect Java and Spring Boot backends with React interfaces.
 
-My work combines backend problem-solving with user-focused interfaces. I enjoy shaping both the system design and the final user experience, especially for platforms that need real-world utility.
-
-Recently, I have been exploring AI-powered applications, data-driven features, and end-to-end product delivery workflows that blend software engineering with practical innovation.`,
+I’m most interested in the decisions that make these apps work end to end: how to model data, how to protect an API, and where an LLM can help users complete a task.`,
     highlights: [
-      'Full-stack development with Java, Spring Boot, React, and REST APIs',
-      'AI-oriented applications with evaluation, analysis, and automation flows',
-      'Frontend UI implementation with responsive, modern interaction patterns',
-      'Strong interest in problem solving, system design, and product thinking'
+      'Java and Spring Boot APIs with Spring Security and JPA',
+      'Conversational AI and interview feedback using NVIDIA-hosted models',
+      'React interfaces for chat, interviews, and interactive visualizations',
+      'Python classification workflows evaluated on held-out data'
     ],
-    focusAreas: ['Java & Spring Boot', 'React UI Engineering', 'AI-based Applications', 'SQL & APIs'],
-    stats: [
-      { value: '28+', label: 'Public Repositories' },
-      { value: '6+', label: 'Featured Projects' },
-      { value: '3', label: 'Core Focus Areas' }
-    ]
+    focusAreas: ['Java & Spring Boot', 'React', 'Applied AI', 'SQL & APIs']
   },
 
   skills: {
     languages: ['Java', 'JavaScript', 'Python', 'C', 'HTML', 'CSS'],
     frameworks: ['Spring Boot', 'React', 'Hibernate', 'Express.js'],
     databases: ['MySQL', 'PostgreSQL', 'MongoDB'],
-    tools: ['Git', 'GitHub', 'VS Code', 'IntelliJ IDEA', 'Canva', 'Postman'],
-    mlTools: ['Pandas', 'NumPy', 'Scikit-learn', 'NLP'],
-    currentlyLearning: ['Spring AI', 'System Design', 'Advanced React Patterns', 'Production-ready API Design']
+    tools: ['Git', 'GitHub', 'Postman', 'AWS EC2'],
+    mlTools: ['Spring AI', 'NVIDIA NIM', 'Scikit-learn', 'Pandas', 'NLP'],
+    currentlyLearning: ['Retrieval-augmented generation', 'System design', 'API design']
   },
 
   experiences: [
     {
-      position: 'Full Stack Java Developer',
-      company: 'Personal Projects & Independent Learning',
-      period: '2023 - Present',
-      location: 'India',
-      description:
-        'Designing and shipping practical applications using Spring Boot on the backend and React on the frontend, with a focus on usability, APIs, and maintainable architecture.',
+      position: 'Data Science Intern',
+      company: 'Codveda Technologies',
+      description: 'Built a sentiment classifier for tweet-style text as part of my data science internship.',
       achievements: [
-        'Built full-stack products across job, land registry, visualization, and interview domains',
-        'Worked with authentication, REST APIs, responsive UI, and deployment-ready workflows',
-        'Balanced backend logic, frontend polish, and product presentation in personal projects'
+        'Mapped sentiment labels into positive, neutral, and negative classes.',
+        'Evaluated a logistic regression model on 147 held-out records using a classification report and confusion matrix.'
       ],
-      technologies: ['Java', 'Spring Boot', 'React', 'REST APIs', 'MySQL']
+      technologies: ['Python', 'Pandas', 'Scikit-learn', 'TF-IDF']
     },
     {
-      position: 'AI & Product Development Explorer',
-      company: 'Applied AI Projects',
-      period: '2024 - Present',
-      location: 'India',
-      description:
-        'Exploring AI-enabled products that combine LLM workflows, evaluation systems, and real-time interfaces for practical user use cases.',
+      position: 'Full-stack Java & Applied AI',
+      company: 'Independent projects',
+      description: 'Built web applications that connect React interfaces to Java and Spring Boot APIs.',
       achievements: [
-        'Built an AI-based interview evaluation platform with feedback and history tracking',
-        'Experimented with chatbot and data analysis projects powered by modern full-stack tooling',
-        'Focused on making AI features useful inside polished application flows'
+        'Integrated NVIDIA NIM with Spring AI and persisted chat history in PostgreSQL.',
+        'Used Spring Security and JWT to enforce access rules in the Land Registry project.'
       ],
-      technologies: ['React', 'Node.js', 'MongoDB', 'AI Workflows', 'JavaScript']
+      technologies: ['Java', 'Spring Boot', 'Spring AI', 'React', 'PostgreSQL']
     },
     {
-      position: 'Software Engineering Learner',
-      company: 'B.Tech in Computer Science Engineering',
+      position: 'B.Tech in Computer Science Engineering',
+      company: 'United Institute of Technology, Prayagraj',
       period: 'Ongoing',
-      location: 'Prayagraj, India',
-      description:
-        'Developing a stronger foundation in data structures, algorithms, software engineering, and intelligent systems while building hands-on portfolio projects.',
-      achievements: [
-        'Studying computer science fundamentals alongside real project implementation',
-        'Using project-based learning to strengthen coding, debugging, and design decisions',
-        'Continuously improving communication, UI thinking, and engineering execution'
-      ],
-      technologies: ['DSA', 'OOP', 'Databases', 'Web Development']
+      description: 'Studying data structures, algorithms, databases, and software engineering.',
+      achievements: [],
+      technologies: []
     }
   ],
 
   projects: [
     {
-      id: 1,
+      id: 'research-assistant',
+      title: 'Agentic RAG Research Assistant',
+      category: 'Applied AI',
+      description: 'A conversational research assistant with a React interface and a Spring Boot backend deployed on AWS EC2.',
+      implementation: 'Spring AI calls NVIDIA NIM for inference. JWT protects user chat sessions, and Supabase Postgres stores conversation history.',
+      technologies: ['Java', 'Spring Boot', 'Spring AI', 'NVIDIA NIM', 'PostgreSQL', 'AWS EC2'],
+      github: `${githubBase}/Agentic-RAG-Research-Assistant`,
+      demo: 'https://chat-bot-tawny-rho.vercel.app',
+      leading: true,
+      question: 'How is the Research Assistant built?'
+    },
+    {
+      id: 'ai-interview',
       title: 'AI Interview Evaluation Platform',
-      category: 'AI Product',
-      description:
-        'A full-stack MERN application that simulates technical interviews with AI-powered sessions, evaluation, feedback, and interview history tracking.',
-      technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT'],
-      github: 'https://github.com/Radhe127/AI-Based-Intelligent-Interview-Evaluation',
+      category: 'Applied AI',
+      description: 'An interview practice platform that turns a candidate’s resume into a personalized technical interview and final scorecard.',
+      implementation: 'Express extracts resume text and stores sessions in MongoDB. NVIDIA models generate questions, score answers, and produce feedback.',
+      technologies: ['React', 'Express', 'MongoDB', 'JWT', 'NVIDIA Build API'],
+      github: `${githubBase}/AI-Based-Intelligent-Interview-Evaluation`,
       demo: 'https://ai-based-intelligent-interview-eval.vercel.app',
       image: ogImage('AI-Based-Intelligent-Interview-Evaluation'),
-      featured: true
+      question: 'How does the interview platform evaluate answers?'
     },
     {
-      id: 2,
+      id: 'land-registry',
       title: 'Land Registry',
-      category: 'Full Stack Java',
-      description:
-        'A land registry platform for secure record registration, ownership verification, transfer workflows, and property history tracking.',
-      technologies: ['Spring Boot', 'React', 'Vite', 'REST API'],
-      github: 'https://github.com/Radhe127/Land-Registry',
-      demo: 'https://github.com/Radhe127/Land-Registry',
+      category: 'Backend Engineering',
+      description: 'A registry for recording properties, verifying ownership, and preserving a history of transfers.',
+      implementation: 'Spring Boot REST APIs use PostgreSQL and JPA for the ownership model. Spring Security and JWT enforce role-based access.',
+      technologies: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'JPA'],
+      github: `${githubBase}/Land-Registry`,
       image: ogImage('Land-Registry'),
-      featured: true
+      question: 'How does Land Registry handle ownership transfers?'
     },
     {
-      id: 3,
-      title: 'Sorting Visualizer',
-      category: 'Interactive UI',
-      description:
-        'An interactive visualizer with a React frontend and Spring Boot backend to demonstrate sorting behavior in an engaging way.',
-      technologies: ['React', 'Spring Boot', 'Visualization', 'Java'],
-      github: 'https://github.com/Radhe127/Sorting-Visualizer',
-      demo: 'https://sorting-visualizer-vert-five.vercel.app/',
-      image: ogImage('Sorting-Visualizer'),
-      featured: true
-    },
-    {
-      id: 4,
-      title: 'ChatBot',
-      category: 'AI Product',
-      description:
-        'A conversational assistant focused on real-time, context-aware interactions through modern full-stack architecture.',
-      technologies: ['React', 'LLM', 'JavaScript', 'Full Stack'],
-      github: 'https://github.com/Radhe127/ChatBot',
-      demo: 'https://chat-bot-tawny-rho.vercel.app',
-      image: ogImage('ChatBot'),
-      featured: true
-    },
-    {
-      id: 5,
-      title: 'Job App',
-      category: 'Full Stack Java',
-      description:
-        'A job application portal built with Spring Boot, designed to organize roles and application workflows in a clean backend-driven setup.',
-      technologies: ['Java', 'Spring Boot', 'MySQL', 'REST APIs'],
-      github: 'https://github.com/Radhe127/Job-App',
-      demo: 'https://radhe127.github.io/Job-App/',
-      image: ogImage('Job-App'),
-      featured: true
-    },
-    {
-      id: 6,
-      title: 'Sentiment Analysis on Social Media Text',
+      id: 'sentiment-analysis',
+      title: 'Social Media Sentiment Analysis',
       category: 'Machine Learning',
-      description:
-        'An NLP-focused project that analyzes sentiment in social media text using practical machine learning workflows.',
-      technologies: ['Python', 'NLP', 'Scikit-learn', 'Pandas'],
-      github: 'https://github.com/Radhe127/Sentiment-Analysis-on-Social-Media-Text-NLP-',
-      demo: 'https://radhe127.github.io/Sentiment-Analysis-on-Social-Media-Text-NLP-/',
+      description: 'A Codveda data science internship project that classifies social media posts as positive, neutral, or negative.',
+      implementation: 'A TF-IDF and logistic regression pipeline reached 79% accuracy on a held-out set of 147 records.',
+      technologies: ['Python', 'Scikit-learn', 'TF-IDF', 'Logistic Regression'],
+      github: `${githubBase}/Sentiment-Analysis-on-Social-Media-Text-NLP-`,
       image: ogImage('Sentiment-Analysis-on-Social-Media-Text-NLP-'),
-      featured: true
+      question: 'How was the sentiment model evaluated?'
+    },
+    {
+      id: 'sorting-visualizer',
+      title: 'Sorting Visualizer',
+      category: 'Backend Engineering',
+      description: 'An interactive tool for exploring how sorting algorithms rearrange data.',
+      implementation: 'A React frontend visualizes sorting behavior with a Java and Spring Boot backend.',
+      technologies: ['React', 'Spring Boot', 'Java'],
+      github: `${githubBase}/Sorting-Visualizer`,
+      demo: 'https://sorting-visualizer-vert-five.vercel.app/',
+      image: ogImage('Sorting-Visualizer')
+    },
+    {
+      id: 'job-app',
+      title: 'Job App',
+      category: 'Backend Engineering',
+      description: 'A Spring Boot application for browsing and managing job posts.',
+      technologies: ['Java', 'Spring Boot', 'REST APIs'],
+      github: `${githubBase}/Job-App`,
+      demo: 'https://radhe127.github.io/Job-App/',
+      image: ogImage('Job-App')
     }
   ],
 
@@ -188,6 +151,6 @@ Recently, I have been exploring AI-powered applications, data-driven features, a
     github: githubBase,
     linkedin: 'https://www.linkedin.com/in/radheshyam-verma',
     message:
-      'If you are looking for someone who can contribute across backend systems, React interfaces, and practical AI product ideas, I would love to connect.'
+      'I’d like to hear about software engineering internships and collaborations involving Java backends, React, or applied AI.'
   }
 };

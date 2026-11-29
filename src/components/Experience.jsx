@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { FiMapPin, FiCalendar } from 'react-icons/fi';
+import { FiCalendar } from 'react-icons/fi';
 import { config } from '../config';
 import './Experience.css';
 
@@ -26,11 +26,7 @@ const Experience = () => {
         <div className="section-shell experience-shell">
           <div className="experience-inner">
             <div className="section-header reveal-target">
-              <span className="section-tag">Journey</span>
-              <h2 className="section-title">Experience & Growth</h2>
-              <p className="section-description">
-                My path is shaped by hands-on building, strong backend fundamentals, and a steady shift toward smarter product experiences.
-              </p>
+              <h2 className="section-title">Experience &amp; education</h2>
             </div>
 
             <div className="timeline reveal-target">
@@ -47,25 +43,26 @@ const Experience = () => {
                         <h3 className="exp-position">{exp.position}</h3>
                         <h4 className="exp-company">{exp.company}</h4>
                       </div>
-                      <div className="exp-meta">
-                        <span className="exp-period"><FiCalendar /> {exp.period}</span>
-                        <span className="exp-location"><FiMapPin /> {exp.location}</span>
-                      </div>
+                      {exp.period && (
+                        <div className="exp-meta">
+                          <span className="exp-period"><FiCalendar aria-hidden="true" /> {exp.period}</span>
+                        </div>
+                      )}
                     </div>
 
                     <p className="exp-description">{exp.description}</p>
 
-                    <ul className="exp-achievements">
-                      {exp.achievements.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
+                    {exp.achievements.length > 0 && (
+                      <ul className="exp-achievements">
+                        {exp.achievements.map((item) => <li key={item}>{item}</li>)}
+                      </ul>
+                    )}
 
-                    <div className="exp-technologies">
-                      {exp.technologies.map((tech) => (
-                        <span key={tech} className="exp-tech">{tech}</span>
-                      ))}
-                    </div>
+                    {exp.technologies.length > 0 && (
+                      <div className="exp-technologies">
+                        {exp.technologies.map((tech) => <span key={tech} className="exp-tech">{tech}</span>)}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}

@@ -16,6 +16,7 @@ A modern, interactive portfolio website built with React, Three.js, and GSAP ani
 - **Modern UI/UX** - Clean and professional design
 - **Custom Cursor** - Interactive custom cursor effects
 - **Loading Screen** - Engaging loading animation
+- **Portfolio AI Assistant** - Guests can ask about projects and follow links to the relevant source code.
 
 ## 🛠️ Tech Stack
 
@@ -100,6 +101,25 @@ The built files will be in the `dist/` folder.
 npm run preview
 ```
 
+## Portfolio AI assistant
+
+The widget uses the guest chat endpoint in [Agentic RAG Research Assistant](https://github.com/Radhe127/Agentic-RAG-Research-Assistant).
+Deploy the Spring Boot version that supports `POST /api/portfolio/chat`, enable
+`PORTFOLIO_CHAT_ENABLED`, and set `PORTFOLIO_CHAT_ALLOWED_ORIGINS` to the
+exact origin of the portfolio.
+
+Copy `.env.example` to `.env.local` for local development. Set `VITE_PORTFOLIO_CHAT_URL`
+to `http://localhost:8080/api/portfolio/chat` for a local Spring Boot backend, or
+set the variable in Vercel to the deployed EC2 HTTPS endpoint. Configure Vercel
+to run `npm run build` and serve `dist` so the URL is included in the deployment.
+The URL is public. Model credentials belong in the Spring Boot deployment.
+
+The widget sends the current question and optionally the previous question for
+follow-ups. If the API URL is empty, the widget links directly to the project
+repositories. Project content lives in `src/config.js`, and the companion backend
+uses `springweb/src/main/resources/portfolio-projects.json` for retrieval. Keep
+project IDs aligned when updating either repository.
+
 ## 🎨 Customization
 
 All personal information is centralized in `src/config.js`. You can easily customize:
@@ -113,11 +133,11 @@ All personal information is centralized in `src/config.js`. You can easily custo
 ## 📱 Sections
 
 1. **Hero** - Eye-catching introduction with 3D background
-2. **About** - Personal introduction and highlights
-3. **Skills** - Technical skills and technologies
-4. **Experience** - Work experience and journey
-5. **Projects** - Featured projects showcase
-6. **Contact** - Contact form and social links
+2. **Projects** - Project implementation details, code, and demos
+3. **About** - Personal introduction and highlights
+4. **Skills** - Technical skills and technologies
+5. **Experience** - Internship, independent projects, and education
+6. **Contact** - Email and social links
 
 ## 🌐 Deployment
 

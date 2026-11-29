@@ -9,12 +9,17 @@ import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Cursor from './components/Cursor';
+import PortfolioChat from './components/PortfolioChat';
 import BackgroundScene from './components/BackgroundScene';
 import { LoadingProvider } from './context/LoadingProvider';
 import { initLenis, stopLenis } from './utils/lenis';
 
 function App() {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  const [chatRequest, setChatRequest] = useState(null);
+
+  const openChat = (question = '') => setChatRequest({ question });
 
   useEffect(() => {
     initLenis();
@@ -45,16 +50,17 @@ function App() {
 
         <div className="main-content">
           <Navbar />
-          <Hero />
+          <Hero onOpenChat={openChat} />
           <div className="page-stack">
+            <Projects onOpenChat={openChat} />
             <About />
             <Skills />
-            <Projects />
             <Experience />
             <Contact />
           </div>
           <Footer />
         </div>
+        <PortfolioChat openRequest={chatRequest} onOpen={openChat} onClose={() => setChatRequest(null)} />
       </div>
     </LoadingProvider>
   );
